@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import type { 워크스페이스_타입 } from './글로벌_공공_헤더';
 
 // 정책 의사결정 여정 5단계 (01 지역진단 ~ 05 12대 항목 사업계획서)
-// 홈 화면에 있던 스테퍼를 ② 의료기관 담당자 › 2-1 작성 도우미로 이동 (2026-10-24).
+// 홈 화면에 있던 스테퍼를 ② 의료기관 담당자 › 2-2 작성 도우미로 이동 (2026-10-24).
 // 06 시행계획 평가는 평가·심사 업무라 ③ NMC › 3-1로 분리되어 여기서는 제외.
 export const 정책_여정_단계 = [
   { step: '01', title: '지역 진단', desc: '필수의료 취약도를\n분석합니다', workspace: 'regional_diagnosis' as const, sub: undefined, color: 'blue' },

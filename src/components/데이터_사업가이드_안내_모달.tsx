@@ -164,10 +164,10 @@ export const 데이터_사업가이드_안내_모달: React.FC<데이터_사업�
                       <Compass className="w-4 h-4" /> 데이터셋 1
                     </span>
                     <button
-                      onClick={() => handle_menu_click('2-1')}
+                      onClick={() => handle_menu_click('2-2')}
                       className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                     >
-                      [2-1] 지역진단 지도 보기 <ArrowRight className="w-3 h-3" />
+                      [2-2] 지역진단 지도 보기 <ArrowRight className="w-3 h-3" />
                     </button>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -189,10 +189,10 @@ export const 데이터_사업가이드_안내_모달: React.FC<데이터_사업�
                       <Layers className="w-4 h-4" /> 데이터셋 2
                     </span>
                     <button
-                      onClick={() => handle_menu_click('2-1')}
+                      onClick={() => handle_menu_click('2-2')}
                       className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:underline"
                     >
-                      [2-1] 중진료권 지도 보기 <ArrowRight className="w-3 h-3" />
+                      [2-2] 중진료권 지도 보기 <ArrowRight className="w-3 h-3" />
                     </button>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -212,10 +212,10 @@ export const 데이터_사업가이드_안내_모달: React.FC<데이터_사업�
                       <Activity className="w-4 h-4" /> 데이터셋 3
                     </span>
                     <button
-                      onClick={() => handle_menu_click('2-1')}
+                      onClick={() => handle_menu_click('2-2')}
                       className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
                     >
-                      [2-1] 환자 유출입 OD 분석 보기 <ArrowRight className="w-3 h-3" />
+                      [2-2] 환자 유출입 OD 분석 보기 <ArrowRight className="w-3 h-3" />
                     </button>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -236,10 +236,10 @@ export const 데이터_사업가이드_안내_모달: React.FC<데이터_사업�
                       <Building2 className="w-4 h-4" /> 데이터셋 4
                     </span>
                     <button
-                      onClick={() => handle_menu_click('2-3')}
+                      onClick={() => handle_menu_click('2-4')}
                       className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400 hover:underline"
                     >
-                      [2-3] 신포괄 계산기 보기 <ArrowRight className="w-3 h-3" />
+                      [2-4] 신포괄 계산기 보기 <ArrowRight className="w-3 h-3" />
                     </button>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -260,10 +260,10 @@ export const 데이터_사업가이드_안내_모달: React.FC<데이터_사업�
                       <FileText className="w-4 h-4" /> 데이터셋 5
                     </span>
                     <button
-                      onClick={() => handle_menu_click('2-3')}
+                      onClick={() => handle_menu_click('2-4')}
                       className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
                     >
-                      [2-3] CP 임상 가산 연동 <ArrowRight className="w-3 h-3" />
+                      [2-4] CP 임상 가산 연동 <ArrowRight className="w-3 h-3" />
                     </button>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -284,10 +284,10 @@ export const 데이터_사업가이드_안내_모달: React.FC<데이터_사업�
                       <TrendingUp className="w-4 h-4" /> 데이터셋 6
                     </span>
                     <button
-                      onClick={() => handle_menu_click('2-3')}
+                      onClick={() => handle_menu_click('2-4')}
                       className="inline-flex items-center gap-1 text-[11px] font-semibold text-purple-600 dark:text-purple-400 hover:underline"
                     >
-                      [2-3] 가산 시뮬레이터 <ArrowRight className="w-3 h-3" />
+                      [2-4] 가산 시뮬레이터 <ArrowRight className="w-3 h-3" />
                     </button>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -340,10 +340,10 @@ export const 데이터_사업가이드_안내_모달: React.FC<데이터_사업�
                       <FileText className="w-4 h-4" /> 데이터셋 8
                     </span>
                     <button
-                      onClick={() => handle_menu_click('2-2')}
+                      onClick={() => handle_menu_click('2-3')}
                       className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-600 dark:text-cyan-400 hover:underline"
                     >
-                      [2-2] 경영사전검증 대시보드 <ArrowRight className="w-3 h-3" />
+                      [2-3] 경영사전검증 대시보드 <ArrowRight className="w-3 h-3" />
                     </button>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -352,7 +352,7 @@ export const 데이터_사업가이드_안내_모달: React.FC<데이터_사업�
                   <ul className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
                     <li>보건복지부 지역거점공공병원 알리미 기관별 통합공시: 결산서(재무상태표·손익계산서), 수입·지출 현황, 직원 현황 (개인정보 제외)</li>
                     <li>의료이익률·인건비 지출 비율·지원금 비율·부채 비율·100병상당 의사/간호 현원과 공시기관 분포 비교</li>
-                    <li>2-2 경영 벤치마킹 &amp; 사전검증 화면 및 3-3 NMC 통합평가 심사 화면에 실데이터 연동</li>
+                    <li>2-3 경영 벤치마킹 &amp; 사전검증 화면 및 3-3 NMC 통합평가 심사 화면에 실데이터 연동</li>
                     <li>공시 품질 자동점검 5개 규칙(재무상태표·손익 항등식, 결산 미공시, 인건비 0원, 직원 수 집계 불일치) — 플랫폼 사전검증 규칙</li>
                   </ul>
                 </div>
@@ -481,11 +481,11 @@ export const 데이터_사업가이드_안내_모달: React.FC<데이터_사업�
                     <span className="text-xs text-slate-400">플랫폼 사업계획서 구성</span>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                    공공보건의료 12대 항목 법정 사업계획서 서식 &amp; HWPX 원스톱 완성 (2-1 연계)
+                    공공보건의료 12대 항목 법정 사업계획서 서식 &amp; HWPX 원스톱 완성 (2-2 연계)
                   </h4>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     • <strong>12개 항목:</strong> ① 사업명, ② 추진배경, ③ 현황 및 문제점, ④ 사업목표, ⑤ 추진전략, ⑥ 세부사업, ⑦ 추진체계, ⑧ 추진일정, ⑨ 예산, ⑩ 성과지표, ⑪ 기대효과, ⑫ 사후관리.<br />
-                    • <strong>플랫폼 원스톱 완성 [2-1]:</strong> 지역진단 및 환자 유출입(OD) 분석 결과 ➔ 1:1 비교 ➔ 2030 수요추계 ➔ AI 정책대안(Option A/B/C)이 12대 항목 초안에 실시간 자동 연동되며, 한글과컴퓨터 표준 공문서 규격인 HWPX 파일로 즉시 다운로드 가능.<br />
+                    • <strong>플랫폼 원스톱 완성 [2-2]:</strong> 지역진단 및 환자 유출입(OD) 분석 결과 ➔ 1:1 비교 ➔ 2030 수요추계 ➔ AI 정책대안(Option A/B/C)이 12대 항목 초안에 실시간 자동 연동되며, 한글과컴퓨터 표준 공문서 규격인 HWPX 파일로 즉시 다운로드 가능.<br />
                     • <strong>환각 방지 원칙:</strong> 법정 산출근거 없는 예산·인력 수치는 임의 생성하지 않고 &apos;직접 입력 필요&apos;로 안내.
                   </p>
                 </div>
@@ -513,7 +513,12 @@ export const 데이터_사업가이드_안내_모달: React.FC<데이터_사업�
                     <span className="px-2.5 py-0.5 rounded text-[11px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
                       지침 7 · 보건복지부·심평원 시범사업
                     </span>
-                    <span className="text-xs text-slate-400">제2단계 시범사업 지침</span>
+                    <button
+                      onClick={() => handle_menu_click('2-1')}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    >
+                      [2-1] 퇴원환자 케어플랜 매칭 보기 <ArrowRight className="w-3 h-3" />
+                    </button>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                     「급성기 환자 퇴원지원 및 지역사회 연계활동 시범사업」

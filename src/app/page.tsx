@@ -458,7 +458,7 @@ export default function Home() {
 
   // Journey 단계 클릭 시 네비게이션 핸들러
   const handle_select_journey_step = (step: 여정_단계_정의) => {
-    // 2-1 전체 의사결정 Workflow(지역진단 ➔ 지역비교 ➔ 미래수요 ➔ AI정책분석 ➔ 사업계획) 단계 이동 시 의료기관 담당자 역할 유지/설정
+    // 2-2 전체 의사결정 Workflow(지역진단 ➔ 지역비교 ➔ 미래수요 ➔ AI정책분석 ➔ 사업계획) 단계 이동 시 의료기관 담당자 역할 유지/설정
     if (current_user_role === 'all') {
       set_current_user_role('hospital');
     }
@@ -527,16 +527,16 @@ export default function Home() {
     if (!active_persona) return null;
     if (current_workspace === 'persona_page') return persona_page_id;
 
-    // 🌟 의료기관 담당자(hospital): 2-1 전체 의사결정 Workflow 5단계
+    // 🌟 의료기관 담당자(hospital): 2-2 전체 의사결정 Workflow 5단계
     // (1단계 지역진단 regional_diagnosis, 2단계 지역비교 compare, 3단계 미래수요 forecast,
     // 4단계 AI 정책분석·대안 policy_ai, 5단계 사업계획 report)
-    // 진행 중인 모든 화면에서 2-1 서브탭 활성화 유지 (단, NMC 고유 업무인 evaluation 제외)
+    // 진행 중인 모든 화면에서 2-2 서브탭 활성화 유지 (단, NMC 고유 업무인 evaluation 제외)
     if (active_persona === 'hospital') {
       if (
         current_workspace === 'regional_diagnosis' ||
         (current_workspace === 'policy_planning' && policy_subtab !== 'evaluation')
       ) {
-        return '2-1';
+        return '2-2';
       }
     }
 
@@ -656,7 +656,7 @@ export default function Home() {
         />
       )}
 
-      {/* 1-1. 전체 Journey 상단 고정 Progress Navigation (의료기관 2-1 정책 의사결정 워크플로우 화면에서 노출, NMC 시행계획 평가 제외) */}
+      {/* 1-1. 전체 Journey 상단 고정 Progress Navigation (의료기관 2-2 정책 의사결정 워크플로우 화면에서 노출, NMC 시행계획 평가 제외) */}
       {화면_모드 === '프로토타입' && (current_workspace === 'regional_diagnosis' ||
         (current_workspace === 'policy_planning' && policy_subtab !== 'evaluation') ||
         current_workspace === 'ai_analysis') && (

@@ -274,10 +274,10 @@ export const 공공의료_결정지도_홈: React.FC<공공의료_결정지도_�
       </div>
 
       {/* ================================================================== */}
-      {/* ⭐ 신규 핵심 배너 2종: 1) 2-2 경영 벤치마킹 & 사전검증 / 2) 3-3 통합 평가·심사 */}
+      {/* ⭐ 신규 핵심 배너 2종: 1) 2-3 경영 벤치마킹 & 사전검증 / 2) 3-3 통합 평가·심사 */}
       {/* ================================================================== */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* 배너 1: 2-2 경영 벤치마킹 & 공시·시설장비 사전검증 */}
+        {/* 배너 1: 2-3 경영 벤치마킹 & 공시·시설장비 사전검증 */}
         <div className="p-6 rounded-3xl bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 text-white shadow-xl border border-blue-500/30 relative overflow-hidden flex flex-col justify-between gap-5">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/30 border border-blue-400/40 text-blue-200 text-xs font-black">
@@ -298,7 +298,7 @@ export const 공공의료_결정지도_홈: React.FC<공공의료_결정지도_�
               type="button"
               onClick={() => {
                 if (on_open_persona_subtab) {
-                  on_open_persona_subtab('2-2');
+                  on_open_persona_subtab('2-3');
                 } else {
                   열기('hospital_ai_diagnosis', 'profile_report');
                 }
@@ -346,7 +346,7 @@ export const 공공의료_결정지도_홈: React.FC<공공의료_결정지도_�
         </div>
       </div>
 
-      {/* 정책 의사결정 여정 5단계 스테퍼는 ② 의료기관 담당자 › 2-1 작성 도우미로 이동 (정책_의사결정_여정_스테퍼.tsx) */}
+      {/* 정책 의사결정 여정 5단계 스테퍼는 ② 의료기관 담당자 › 2-2 작성 도우미로 이동 (정책_의사결정_여정_스테퍼.tsx) */}
 
       {/* ================================================================== */}
       {/* 4. 데이터 신뢰성 고지 배너                                             */}

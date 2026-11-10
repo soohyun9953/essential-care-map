@@ -209,7 +209,7 @@ export function 페르소나_준비중_화면({ subtab_id, on_open_citizen_map }
         <span className={`inline-block px-2 py-0.5 rounded border text-xs font-bold ${상태_스타일[서브탭.상태]}`}>{서브탭.상태}</span>
         <p className="text-sm text-slate-600 dark:text-slate-300">{서브탭.설명}</p>
         <p className="text-xs text-slate-400">TO-BE 메뉴 구조에 포함된 기능으로, 이 프로토타입에는 아직 화면이 없습니다.</p>
-        {서브탭.id === '2-4' && (
+        {서브탭.id === '2-5' && (
           <button
             type="button"
             onClick={on_open_citizen_map}

@@ -64,14 +64,14 @@ export const 담당자별_검토_가이드_모달: React.FC<담당자별_검토_
   onNavigate,
   onSelectPersonaSubtab,
 }) => {
-  // 기본 선택 시스템: 2-1 AI 정책 의사결정 원스톱
+  // 기본 선택 시스템: 2-1 퇴원환자 케어플랜·돌봄지원 매칭 AI
   const [activeSystemKey, setActiveSystemKey] = useState<string>('2-1');
   // 직무 필터 상태
   const [selectedCategory, setSelectedCategory] = useState<직무_카테고리>('all');
 
   if (!isOpen) return null;
 
-  // 13대 메뉴 체계에 맞춘 전수 가이드 정의 (대국민 4 + 의료기관 6 + NMC 3)
+  // 14대 메뉴 체계에 맞춘 전수 가이드 정의 (대국민 4 + 의료기관 6 + NMC 4)
   const systemGuides: 시스템_가이드_항목[] = [
     // ──────────────────────────────────────────────────────────────────────────
     // 2. 의료기관 담당자 (6개 메뉴)
@@ -79,7 +79,31 @@ export const 담당자별_검토_가이드_모달: React.FC<담당자별_검토_
     {
       key: '2-1',
       subtabId: '2-1',
-      systemName: '2-1. AI 정책 의사결정 & 공공보건의료계획 수립',
+      systemName: '2-1. 퇴원환자 케어플랜·돌봄지원 매칭 AI',
+      category: 'hospital',
+      targetRole: '공공병원 공공의료사업실, 퇴원지원팀 전담 간호사, 의료사회복지사',
+      roleBadge: '공공의료사업실 / 복지사',
+      badge: '돌봄 연계 & 의뢰서',
+      badgeColor: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border-blue-300',
+      icon: <Users className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
+      targetWorkspace: 'persona_page',
+      subFeature: '2-1',
+      menuPath: '② 의료기관 담당자 ➔ 2-1. 퇴원환자 케어플랜·돌봄지원 매칭 AI',
+      isImplemented: true,
+      summary:
+        '복지부 급성기 퇴원지원 시범사업 표준 4단계에 따라 입원 스크리닝, ADL 10개 영역 심층평가, 케어플랜 수립, 최적 지역 돌봄자원 매칭 및 공식 연계의뢰서를 생성합니다.',
+      keyChecks: [
+        '표준 4단계 프로세스: 조기 스크리닝 ➔ 다학제 심층평가 ➔ 케어플랜 수립 ➔ 지역사회 연계',
+        '가상 환자 프리셋 2종(김공공 72세·독거 뇌경색 vs 박돌봄 81세·노부부 대퇴골절) 지원',
+        'ADL 10개 영역 일상동작, 낙상위험, 영양상태, 주거환경 심층평가표 자동 로딩',
+        '지역사회 돌봄자원(보건소 방문간호, 맞춤돌봄, 식사배달 등) 최적 매칭 및 보건복지부 공식 [퇴원환자 지역사회 연계 의뢰서] 다운로드',
+      ],
+      tip: '상단 가상 환자 탭에서 [김공공]을 선택하고 하단 [공식 퇴원연계 의뢰서 서식 미리보기]를 클릭하여 복지부 제출용 정량 서식을 확인해 보세요.',
+    },
+    {
+      key: '2-2',
+      subtabId: '2-2',
+      systemName: '2-2. AI 정책 의사결정 & 공공보건의료계획 수립',
       category: 'hospital',
       targetRole: '지자체(시·도/시·군·구) 보건기획관, 공공병원 기획조정실, 보건복지부 공공의료과',
       roleBadge: '지자체 정책관 / 병원 기획실',
@@ -87,7 +111,7 @@ export const 담당자별_검토_가이드_모달: React.FC<담당자별_검토_
       badgeColor: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border-blue-300',
       icon: <Share2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
       targetWorkspace: 'regional_diagnosis',
-      menuPath: '② 의료기관 담당자 ➔ 2-1. AI 정책 의사결정 & 계획수립 원스톱',
+      menuPath: '② 의료기관 담당자 ➔ 2-2. AI 정책 의사결정 & 계획수립 원스톱',
       isImplemented: true,
       summary:
         '진료권 진단(환자 유출입 OD 분석) ➔ 1:1 병원 비교 ➔ 2030 장래수요 ➔ AI 정책대안(Option A/B/C) ➔ 12대 항목 법정 사업계획서 ➔ HWPX 공문서 다운로드까지 6단계 완결형 의사결정 워크플로우를 제공합니다.',
@@ -102,9 +126,9 @@ export const 담당자별_검토_가이드_모달: React.FC<담당자별_검토_
       tip: '상단 여정바 1단계(진료권 진단)부터 6단계(HWPX 다운로드)까지 차례대로 클릭해 보며, 지역진단 통계가 법정 공문서로 원스톱 완성되는 과정을 체험해 보세요.',
     },
     {
-      key: '2-2',
-      subtabId: '2-2',
-      systemName: '2-2. 경영 벤치마킹 & 공시·시설장비 사전검증',
+      key: '2-3',
+      subtabId: '2-3',
+      systemName: '2-3. 경영 벤치마킹 & 공시·시설장비 사전검증',
       category: 'hospital',
       targetRole: '지방의료원 원장, 기획조정실 재무회계팀장, 원내 장비관리과',
       roleBadge: '병원장 / 기조실 / 회계담당',
@@ -112,8 +136,8 @@ export const 담당자별_검토_가이드_모달: React.FC<담당자별_검토_
       badgeColor: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border-blue-300',
       icon: <Building2 className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
       targetWorkspace: 'persona_page',
-      subFeature: '2-2',
-      menuPath: '② 의료기관 담당자 ➔ 2-2. 경영 벤치마킹 & 공시·시설장비 사전검증',
+      subFeature: '2-3',
+      menuPath: '② 의료기관 담당자 ➔ 2-3. 경영 벤치마킹 & 공시·시설장비 사전검증',
       isImplemented: true,
       summary:
         '동일 규모 지방의료원 12곳 익명 비교군 벤치마킹(알리미 실데이터), 공시·ERP 원천 대조 사전검증(출연금·보조금 혼입 탐지), 원내 시설·장비 노후도 진단을 지원합니다.',
@@ -126,9 +150,9 @@ export const 담당자별_검토_가이드_모달: React.FC<담당자별_검토_
       tip: '상단 병원 선택 셀렉트박스에서 [영월의료원]을 선택하고, 익명 비교군과의 경영 격차 및 원내 장비 노후도 진단 목록을 확인해 보세요.',
     },
     {
-      key: '2-3',
-      subtabId: '2-3',
-      systemName: '2-3. 신포괄수가 정책가산 인센티브 계산기',
+      key: '2-4',
+      subtabId: '2-4',
+      systemName: '2-4. 신포괄수가 정책가산 인센티브 계산기',
       category: 'hospital',
       targetRole: '공공병원 적정진료실(QI팀), 심사평가팀, CP위원회, 원무과',
       roleBadge: '진료처 / QI팀 / 심사평가',
@@ -137,7 +161,7 @@ export const 담당자별_검토_가이드_모달: React.FC<담당자별_검토_
       icon: <Calculator className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />,
       targetWorkspace: 'medical_institution',
       subFeature: 'policy_incentive',
-      menuPath: '② 의료기관 담당자 ➔ 2-3. 신포괄수가 정책가산 인센티브 계산기',
+      menuPath: '② 의료기관 담당자 ➔ 2-4. 신포괄수가 정책가산 인센티브 계산기',
       isImplemented: true,
       summary:
         '심평원 2026 신포괄지불제도 지침 및 국립중앙의료원 71개 표준진료지침(CP) 운영 점수를 기반으로 정부 정책가산 지원금(최대 1.0%)을 모의계산합니다.',
@@ -148,30 +172,6 @@ export const 담당자별_검토_가이드_모달: React.FC<담당자별_검토_
         'CP 개발 체계(50점) + 적용 현황(20점) + 질환별 적용(10점) + 관리율(5점) + 모니터링(15점) 100점 만점 연산',
       ],
       tip: '슬라이더로 포괄수가 진료비와 CP 운영 점수를 조절해 보며, 병원의 연간 재정지원 추가 인센티브 금액이 실시간으로 변동하는 것을 확인해 보세요.',
-    },
-    {
-      key: '2-4',
-      subtabId: '2-4',
-      systemName: '2-4. 퇴원환자 케어플랜·돌봄자원 매칭 AI',
-      category: 'hospital',
-      targetRole: '공공병원 공공의료사업실, 퇴원지원팀 전담 간호사, 의료사회복지사',
-      roleBadge: '공공의료사업실 / 복지사',
-      badge: '돌봄 연계 & 의뢰서',
-      badgeColor: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border-blue-300',
-      icon: <Users className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
-      targetWorkspace: 'persona_page',
-      subFeature: '2-4',
-      menuPath: '② 의료기관 담당자 ➔ 2-4. 퇴원환자 케어플랜·돌봄자원 매칭 AI',
-      isImplemented: true,
-      summary:
-        '복지부 급성기 퇴원지원 시범사업 표준 4단계에 따라 입원 스크리닝, ADL 10개 영역 심층평가, 케어플랜 수립, 최적 지역 돌봄자원 매칭 및 공식 연계의뢰서를 생성합니다.',
-      keyChecks: [
-        '표준 4단계 프로세스: 조기 스크리닝 ➔ 다학제 심층평가 ➔ 케어플랜 수립 ➔ 지역사회 연계',
-        '가상 환자 프리셋 2종(김공공 72세·독거 뇌경색 vs 박돌봄 81세·노부부 대퇴골절) 지원',
-        'ADL 10개 영역 일상동작, 낙상위험, 영양상태, 주거환경 심층평가표 자동 로딩',
-        '지역사회 돌봄자원(보건소 방문간호, 맞춤돌봄, 식사배달 등) 최적 매칭 및 보건복지부 공식 [퇴원환자 지역사회 연계 의뢰서] 다운로드',
-      ],
-      tip: '상단 가상 환자 탭에서 [김공공]을 선택하고 하단 [공식 퇴원연계 의뢰서 서식 미리보기]를 클릭하여 복지부 제출용 정량 서식을 확인해 보세요.',
     },
     {
       key: '2-5',
@@ -433,9 +433,9 @@ export const 담당자별_검토_가이드_모달: React.FC<담당자별_검토_
   };
 
   const categories: { id: 직무_카테고리; label: string; icon: string }[] = [
-    { id: 'all', label: '전체 (13대 기능)', icon: '🌐' },
+    { id: 'all', label: '전체 (14대 기능)', icon: '🌐' },
     { id: 'hospital', label: '② 의료기관 담당자 (6개)', icon: '🏥' },
-    { id: 'nmc', label: '③ 보건복지부·NMC (3개)', icon: '🏛️' },
+    { id: 'nmc', label: '③ 보건복지부·NMC (4개)', icon: '🏛️' },
     { id: 'citizen', label: '① 대국민 (4개)', icon: '👨‍👩‍👧' },
   ];
 

@@ -131,13 +131,13 @@ export const 신규_메뉴_구조_데이터: 대상자_그룹[] = [
     ],
   },
 
-  // 2. 의료기관 담당자 - 6개 서브탭 (업무 흐름: AI정책의사결정·계획수립 원스톱 ➔ 경영 ➔ 인센티브 ➔ 돌봄 ➔ 모자 ➔ 지침)
+  // 2. 의료기관 담당자 - 6개 서브탭 (업무 흐름: 돌봄지원 ➔ AI정책의사결정·계획수립 원스톱 ➔ 경영 ➔ 인센티브 ➔ 모자 ➔ 지침)
   {
     role: 'hospital',
     title: '② 의료기관 담당자',
     shortTitle: '의료기관',
     icon: '🏥',
-    desc: 'AI 정책 의사결정 & 계획수립, 경영 및 인센티브, 돌봄·모자 연계',
+    desc: '퇴원환자 돌봄연계, AI 정책 의사결정 & 계획수립, 경영 및 인센티브',
     headerStyle: {
       container:
         'bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white border-blue-500/50 hover:border-blue-400 shadow-sm',
@@ -150,8 +150,20 @@ export const 신규_메뉴_구조_데이터: 대상자_그룹[] = [
       {
         id: '2-1',
         subtabId: '2-1',
+        category: '퇴원돌봄',
+        label: '2-1. 퇴원환자 케어플랜·돌봄지원 매칭 AI',
+        icon: <Users className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />,
+        badge: '돌봄 연계',
+        badgeColor: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300',
+        workspace: 'persona_page',
+        desc: '퇴원환자 4단계 평가·케어플랜(ADL 10개 영역), 최적 돌봄자원 매칭',
+        isCustomPage: true,
+      },
+      {
+        id: '2-2',
+        subtabId: '2-2',
         category: '의사결정',
-        label: '2-1. AI 정책 의사결정 & 계획수립 원스톱',
+        label: '2-2. AI 정책 의사결정 & 계획수립 원스톱',
         icon: <Share2 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />,
         badge: '진단·HWPX',
         badgeColor: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300',
@@ -159,10 +171,10 @@ export const 신규_메뉴_구조_데이터: 대상자_그룹[] = [
         desc: '진료권 진단·환자 유출입(OD) ➔ 1:1 비교 ➔ 2030 수요 ➔ AI 대안 ➔ 12대 항목 HWPX 계획서 완성',
       },
       {
-        id: '2-2',
-        subtabId: '2-2',
+        id: '2-3',
+        subtabId: '2-3',
         category: '경영개선',
-        label: '2-2. 경영 벤치마킹 & 공시·시설장비 사전검증',
+        label: '2-3. 경영 벤치마킹 & 공시·시설장비 사전검증',
         icon: <BarChart3 className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />,
         badge: '사전검증',
         badgeColor: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300',
@@ -171,28 +183,16 @@ export const 신규_메뉴_구조_데이터: 대상자_그룹[] = [
         isCustomPage: true,
       },
       {
-        id: '2-3',
-        subtabId: '2-3',
+        id: '2-4',
+        subtabId: '2-4',
         category: '인센티브',
-        label: '2-3. 신포괄수가 정책가산 인센티브 계산기',
+        label: '2-4. 신포괄수가 정책가산 인센티브 계산기',
         icon: <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />,
         badge: '가산 모의계산',
         badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
         workspace: 'medical_institution',
         subtab: 'policy_incentive',
         desc: '공공성 평가 및 표준진료지침 기반 정부 정책가산 지원금 모의계산',
-      },
-      {
-        id: '2-4',
-        subtabId: '2-4',
-        category: '퇴원돌봄',
-        label: '2-4. 퇴원환자 케어플랜·돌봄자원 매칭 AI',
-        icon: <Users className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />,
-        badge: '돌봄 연계',
-        badgeColor: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300',
-        workspace: 'persona_page',
-        desc: '퇴원환자 4단계 평가·케어플랜(ADL 10개 영역), 최적 돌봄자원 매칭',
-        isCustomPage: true,
       },
       {
         id: '2-5',

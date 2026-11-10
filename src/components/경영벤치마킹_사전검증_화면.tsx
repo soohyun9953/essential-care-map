@@ -16,7 +16,7 @@ import {
 } from '@/lib/경영_벤치마킹_사전검증';
 import { 기관프로파일_진단보고서_생성기 } from './기관프로파일_진단보고서_생성기';
 
-// ② 의료기관 담당자 › 2-2 경영 벤치마킹 & 공시·시설장비 사전검증 + 기관프로파일 5종 진단보고서
+// ② 의료기관 담당자 › 2-3 경영 벤치마킹 & 공시·시설장비 사전검증 + 기관프로파일 5종 진단보고서
 
 const 지방의료원 = 알리미_기관_공시_목록.filter((h) => h.유형 === '지방의료원');
 const 천원 = (v: number | null) => (v === null ? '-' : v.toLocaleString());
@@ -46,12 +46,12 @@ export function 경영벤치마킹_사전검증_화면() {
 
   return (
     <div className="w-full p-4 sm:p-6 lg:p-8 space-y-5">
-      {/* 2-2 상단 탭 전환 네비게이션: 1) 5종 진단보고서 작성 / 2) 경영 벤치마킹 & 사전검증 */}
+      {/* 2-3 상단 탭 전환 네비게이션: 1) 5종 진단보고서 작성 / 2) 경영 벤치마킹 & 사전검증 */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-md text-[11px] font-black bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300">
-              2-2. 의료기관 전용
+              2-3. 의료기관 전용
             </span>
             <h2 className="text-xl font-black text-slate-900 dark:text-white">
               경영 벤치마킹 &amp; 기관프로파일 5종 진단서

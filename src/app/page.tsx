@@ -97,6 +97,9 @@ const NMC_정책통계_DW_화면 = dynamic(() => import('@/components/NMC_정책
 const NMC_투자배분_모자관제_화면 = dynamic(() => import('@/components/NMC_투자배분_모자관제_화면').then((m) => m.NMC_투자배분_모자관제_화면), {
   loading: 워크스페이스_로딩,
 });
+const 업무자동화_스케줄러_화면 = dynamic(() => import('@/components/업무자동화_스케줄러_화면').then((m) => m.업무자동화_스케줄러_화면), {
+  loading: 워크스페이스_로딩,
+});
 const 오분류_교정_내역_뷰 = dynamic(() => import('@/components/페르소나_구조_뷰').then((m) => m.오분류_교정_내역_뷰), {
   loading: 워크스페이스_로딩,
 });
@@ -127,6 +130,8 @@ import { 보안_로그인_모달 } from '@/components/보안_로그인_모달';
 import { 담당자별_검토_가이드_모달 } from '@/components/담당자별_검토_가이드_모달';
 import { IspProvider, PersonaInfo } from '@/context/ISP_컨텍스트';
 import { ISP_과제_드로어 } from '@/components/ISP_과제_드로어';
+import { 업무자동화Provider } from '@/context/업무자동화_컨텍스트';
+import { 업무자동화_헤더_알림, 업무자동화_전역_오버레이 } from '@/components/업무자동화_헤더_알림';
 import { Lock, Unlock, ShieldAlert } from 'lucide-react';
 
 import { API키_불러오기 } from '@/lib/API키_저장소';
@@ -584,6 +589,13 @@ export default function Home() {
 
   return (
     <IspProvider onPersonaChange={handle_persona_change}>
+      <업무자동화Provider
+        onOpenAutomationCenter={(persona) => {
+          const targetId = persona === 'nmc' ? '3-5' : '2-7';
+          const found = 서브탭_찾기(targetId);
+          if (found) handle_open_persona_subtab(found.서브탭);
+        }}
+      >
       <main className="h-screen max-h-screen overflow-hidden bg-slate-50 dark:bg-[#0c0d10] flex flex-col text-slate-900 dark:text-slate-100 selection:bg-blue-600/20 transition-colors duration-200 font-sans">
         {/* 1. 최상단 글로벌 공공 헤더 (5대 워크스페이스 통합 네비게이션) */}
       <글로벌_공공_헤더
@@ -645,6 +657,7 @@ export default function Home() {
         화면_모드={화면_모드}
         on_change_화면_모드={set_화면_모드}
         가운데_메뉴={<PersonaGroupButtons active_persona={화면_모드 === '프로토타입' ? active_persona : null} on_select_persona={handle_select_persona} />}
+        우측_알림_위젯={<업무자동화_헤더_알림 />}
       />
 
       {/* 1-0. 선택한 사용자 그룹의 서브탭 바 (프로토타입 체험 화면에서만) */}
@@ -731,9 +744,15 @@ export default function Home() {
         {current_workspace === 'persona_page' && persona_page_화면 === '경영사전검증' && <경영벤치마킹_사전검증_화면 />}
         {current_workspace === 'persona_page' && persona_page_화면 === '모자전원' && <고위험_모자_전원매칭_화면 />}
         {current_workspace === 'persona_page' && persona_page_화면 === '책임의료기관지침' && <책임의료기관_지침_질의응답_화면 />}
+        {current_workspace === 'persona_page' && persona_page_화면 === '업무자동화' && (
+          <업무자동화_스케줄러_화면 defaultPersona="hospital" />
+        )}
         {current_workspace === 'persona_page' && persona_page_화면 === 'NMC평가' && <NMC_평가_모니터링_화면 on_navigate={handle_navigate_from_sidebar} />}
         {current_workspace === 'persona_page' && persona_page_화면 === 'NMC통계' && <NMC_정책통계_DW_화면 />}
         {current_workspace === 'persona_page' && persona_page_화면 === 'NMC투자' && <NMC_투자배분_모자관제_화면 />}
+        {current_workspace === 'persona_page' && persona_page_화면 === 'NMC자동화' && (
+          <업무자동화_스케줄러_화면 defaultPersona="nmc" />
+        )}
         {current_workspace === 'persona_page' && persona_page_id && persona_page_화면 === '준비중' && (
           <페르소나_준비중_화면
             subtab_id={persona_page_id}
@@ -945,7 +964,11 @@ export default function Home() {
 
       {/* ISP 개선과제 우측 슬라이딩 드로어 (과제 3.8 / 3.4 / 3.3 / 3.10 상세) */}
       <ISP_과제_드로어 />
+
+      {/* 예약 업무 자동화 전역 실시간 토스트 & 실행 결과 보고서 모달 */}
+      <업무자동화_전역_오버레이 />
     </main>
+    </업무자동화Provider>
   </IspProvider>
   );
 }

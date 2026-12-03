@@ -17,6 +17,7 @@ import {
   Compass,
   Share2,
   Sliders,
+  Clock,
 } from 'lucide-react';
 import { 워크스페이스_타입 } from './글로벌_공공_헤더';
 import { 사용자_역할_타입 } from '@/lib/사용자_역할_타입';
@@ -218,6 +219,18 @@ export const 신규_메뉴_구조_데이터: 대상자_그룹[] = [
         desc: '2026 책임의료기관 통합 지침 원문(331쪽) 근거 페이지 발췌 답변',
         isCustomPage: true,
       },
+      {
+        id: '2-7',
+        subtabId: '2-7',
+        category: '자동화',
+        label: '2-7. AI 예약 업무 자동화 스케줄러',
+        icon: <Clock className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />,
+        badge: '예약 자동화',
+        badgeColor: 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300',
+        workspace: 'persona_page',
+        desc: '공시 사전검증·퇴원연계 미회신 추적·맞춤 AI 보고서 예약 자동화',
+        isCustomPage: true,
+      },
     ],
   },
 
@@ -284,6 +297,18 @@ export const 신규_메뉴_구조_데이터: 대상자_그룹[] = [
         workspace: 'policy_planning',
         subtab: 'evaluation',
         desc: '17개 시·도 및 공공단체 지침 공식 100점 심사표 기반 정량·루브릭 AI 평가 및 심사보고서 생성',
+      },
+      {
+        id: '3-5',
+        subtabId: '3-5',
+        category: '자동화',
+        label: '3-5. 전국 정책·관제 예약 자동화 센터',
+        icon: <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />,
+        badge: 'Cron 자동화',
+        badgeColor: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300',
+        workspace: 'persona_page',
+        desc: '전국 취약지 주간 브리핑·E-Gen 병상 감시·시행계획 집계 예약 자동화 및 서버 Cron 관리',
+        isCustomPage: true,
       },
     ],
   },

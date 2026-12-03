@@ -90,6 +90,7 @@ interface 글로벌_공공_헤더_속성 {
   is_plan_evaluation_active?: boolean;
   on_open_profile_report?: () => void;
   is_profile_report_active?: boolean;
+  우측_알림_위젯?: React.ReactNode;
 }
 
 export const 글로벌_공공_헤더: React.FC<글로벌_공공_헤더_속성> = ({
@@ -128,6 +129,7 @@ export const 글로벌_공공_헤더: React.FC<글로벌_공공_헤더_속성> =
   is_plan_evaluation_active = false,
   on_open_profile_report,
   is_profile_report_active = false,
+  우측_알림_위젯,
 }) => {
   const [is_admin_open, set_is_admin_open] = useState(false);
   const [is_hovering_medical, set_is_hovering_medical] = useState(false);
@@ -256,8 +258,10 @@ export const 글로벌_공공_헤더: React.FC<글로벌_공공_헤더_속성> =
             <div className="flex-1 flex justify-center">{가운데_메뉴}</div>
           )}
 
-          {/* 3. 우측: 데이터·사업가이드 / 테마 / 관리자 */}
+          {/* 3. 우측: 자동화 실시간 알림 / 데이터·사업가이드 / 테마 / 관리자 */}
           <div className="flex items-center space-x-2 shrink-0 whitespace-nowrap">
+            {/* 예약 업무 자동화 실시간 알림 & 카운트다운 위젯 */}
+            {우측_알림_위젯}
 
 
             {/* 데이터 & 사업가이드 팝업 안내 버튼 */}

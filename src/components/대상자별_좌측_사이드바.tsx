@@ -18,6 +18,7 @@ import {
   Share2,
   Sliders,
   Clock,
+  Bot,
 } from 'lucide-react';
 import { 워크스페이스_타입 } from './글로벌_공공_헤더';
 import { 사용자_역할_타입 } from '@/lib/사용자_역할_타입';
@@ -231,6 +232,18 @@ export const 신규_메뉴_구조_데이터: 대상자_그룹[] = [
         desc: '공시 사전검증·퇴원연계 미회신 추적·맞춤 AI 보고서 예약 자동화',
         isCustomPage: true,
       },
+      {
+        id: '2-8',
+        subtabId: '2-8',
+        category: 'AI협업',
+        label: '2-8. AI 멀티 에이전트 협업 워크플로우',
+        icon: <Bot className="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0" />,
+        badge: '멀티 AI',
+        badgeColor: 'bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300',
+        workspace: 'persona_page',
+        desc: '진단·경영·지침(331p RAG)·공문서 4개 AI 에이전트 원스톱 순차 협업',
+        isCustomPage: true,
+      },
     ],
   },
 
@@ -308,6 +321,18 @@ export const 신규_메뉴_구조_데이터: 대상자_그룹[] = [
         badgeColor: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300',
         workspace: 'persona_page',
         desc: '전국 취약지 주간 브리핑·E-Gen 병상 감시·시행계획 집계 예약 자동화 및 서버 Cron 관리',
+        isCustomPage: true,
+      },
+      {
+        id: '3-6',
+        subtabId: '3-6',
+        category: '시뮬레이터',
+        label: '3-6. 정책 "What-If" 시뮬레이션 샌드박스',
+        icon: <Sliders className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />,
+        badge: 'What-If',
+        badgeColor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+        workspace: 'persona_page',
+        desc: '기능보강·전문의·전국 예산배분 전략 변경 시 취약지·자체충족률·신포괄 가산 실시간 시뮬레이션',
         isCustomPage: true,
       },
     ],

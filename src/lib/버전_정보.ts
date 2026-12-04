@@ -3,12 +3,12 @@
 
 export const PLATFORM_VERSION = {
   date: '2026-12-04',
-  time: '08:03',
-  deployedAt: '2026.12.04 08:03',
-  semver: '2.1.0',
-  fullLabel: '2026.12.04 08:03 · v2.1.0',
-  packageVersion: '20261204-0803',
-  updatedAt: '2026-12-04 08:03',
+  time: '11:41',
+  deployedAt: '2026.12.04 11:41',
+  semver: '2.2.0',
+  fullLabel: '2026.12.04 11:41 · v2.2.0',
+  packageVersion: '20261204-1141',
+  updatedAt: '2026-12-04 11:41',
   changelog:
-    '예약 기반 AI 업무 자동화 스케줄러(2-7·3-5), 헤더 실시간 알림·토스트 및 하이브리드 API/Cron 추가 (2026.12.04 08:03)',
+    'AI 멀티 에이전트 협업 워크플로우(2-8) 및 정책 What-If 시뮬레이션 샌드박스(3-6) 추가 (2026.12.04 11:41)',
 };

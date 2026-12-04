@@ -100,6 +100,12 @@ const NMC_투자배분_모자관제_화면 = dynamic(() => import('@/components/
 const 업무자동화_스케줄러_화면 = dynamic(() => import('@/components/업무자동화_스케줄러_화면').then((m) => m.업무자동화_스케줄러_화면), {
   loading: 워크스페이스_로딩,
 });
+const 멀티에이전트_협업_화면 = dynamic(() => import('@/components/멀티에이전트_협업_화면').then((m) => m.멀티에이전트_협업_화면), {
+  loading: 워크스페이스_로딩,
+});
+const 정책_whatif_시뮬레이터_화면 = dynamic(() => import('@/components/정책_whatif_시뮬레이터_화면').then((m) => m.정책_whatif_시뮬레이터_화면), {
+  loading: 워크스페이스_로딩,
+});
 const 오분류_교정_내역_뷰 = dynamic(() => import('@/components/페르소나_구조_뷰').then((m) => m.오분류_교정_내역_뷰), {
   loading: 워크스페이스_로딩,
 });
@@ -189,6 +195,8 @@ export default function Home() {
   const [화면_모드, set_화면_모드] = useState<헤더_화면_모드>('프로토타입');
   // 사용자 그룹 전용 화면에서 보여줄 서브탭 id (workspace === 'persona_page'일 때)
   const [persona_page_id, set_persona_page_id] = useState<string | null>(null);
+  // 멀티 에이전트 → 정책 What-If 시뮬레이터 딥링크 연계 상태
+  const [whatif_target, set_whatif_target] = useState<{ regionCode?: string; hospitalName?: string }>({});
 
   // 정책기획 서브탭 및 의료기관 서브탭 딥링크 상태
   const [policy_subtab, set_policy_subtab] = useState<'policy_ai' | 'report' | 'evaluation' | 'compare' | 'forecast'>('policy_ai');
@@ -747,11 +755,32 @@ export default function Home() {
         {current_workspace === 'persona_page' && persona_page_화면 === '업무자동화' && (
           <업무자동화_스케줄러_화면 defaultPersona="hospital" />
         )}
+        {current_workspace === 'persona_page' && persona_page_화면 === '멀티에이전트' && (
+          <멀티에이전트_협업_화면
+            defaultPersona="hospital"
+            onOpenWhatIfSimulator={(regionCode, hospitalName) => {
+              set_whatif_target({ regionCode, hospitalName });
+              const found = 서브탭_찾기('3-6');
+              if (found) handle_open_persona_subtab(found.서브탭);
+            }}
+          />
+        )}
         {current_workspace === 'persona_page' && persona_page_화면 === 'NMC평가' && <NMC_평가_모니터링_화면 on_navigate={handle_navigate_from_sidebar} />}
         {current_workspace === 'persona_page' && persona_page_화면 === 'NMC통계' && <NMC_정책통계_DW_화면 />}
         {current_workspace === 'persona_page' && persona_page_화면 === 'NMC투자' && <NMC_투자배분_모자관제_화면 />}
         {current_workspace === 'persona_page' && persona_page_화면 === 'NMC자동화' && (
           <업무자동화_스케줄러_화면 defaultPersona="nmc" />
+        )}
+        {current_workspace === 'persona_page' && persona_page_화면 === '정책시뮬레이터' && (
+          <정책_whatif_시뮬레이터_화면
+            defaultTab={whatif_target.regionCode ? 'regional' : 'national'}
+            initialRegionCode={whatif_target.regionCode}
+            initialHospitalName={whatif_target.hospitalName}
+            onOpenMultiAgent={() => {
+              const found = 서브탭_찾기('2-8');
+              if (found) handle_open_persona_subtab(found.서브탭);
+            }}
+          />
         )}
         {current_workspace === 'persona_page' && persona_page_id && persona_page_화면 === '준비중' && (
           <페르소나_준비중_화면

@@ -106,6 +106,9 @@ const 멀티에이전트_협업_화면 = dynamic(() => import('@/components/멀�
 const 정책_whatif_시뮬레이터_화면 = dynamic(() => import('@/components/정책_whatif_시뮬레이터_화면').then((m) => m.정책_whatif_시뮬레이터_화면), {
   loading: 워크스페이스_로딩,
 });
+const AI_어시스턴트_워크스페이스 = dynamic(() => import('@/components/AI_어시스턴트_워크스페이스').then((m) => m.AI_어시스턴트_워크스페이스), {
+  loading: 워크스페이스_로딩,
+});
 const 오분류_교정_내역_뷰 = dynamic(() => import('@/components/페르소나_구조_뷰').then((m) => m.오분류_교정_내역_뷰), {
   loading: 워크스페이스_로딩,
 });
@@ -776,6 +779,20 @@ export default function Home() {
             defaultTab={whatif_target.regionCode ? 'regional' : 'national'}
             initialRegionCode={whatif_target.regionCode}
             initialHospitalName={whatif_target.hospitalName}
+            onOpenMultiAgent={() => {
+              const found = 서브탭_찾기('2-8');
+              if (found) handle_open_persona_subtab(found.서브탭);
+            }}
+          />
+        )}
+        {current_workspace === 'persona_page' && persona_page_화면 === 'AI어시스턴트' && (
+          <AI_어시스턴트_워크스페이스
+            key={persona_page_id ?? 'ai-assistant'}
+            defaultPersona={persona_page_id === '3-7' ? 'nmc' : 'hospital'}
+            onOpenAutomationCenter={() => {
+              const found = 서브탭_찾기(persona_page_id === '3-7' ? '3-5' : '2-7');
+              if (found) handle_open_persona_subtab(found.서브탭);
+            }}
             onOpenMultiAgent={() => {
               const found = 서브탭_찾기('2-8');
               if (found) handle_open_persona_subtab(found.서브탭);

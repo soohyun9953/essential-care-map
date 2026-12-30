@@ -1,6 +1,6 @@
 {
   "name": "health-map-essential-care",
-  "version": "20261230-1411",
+  "version": "20261230-1427",
   "private": true,
   "scripts": {
     "prebuild": "node scripts/update-version.js",
@@ -18,7 +18,7 @@
     "lucide-react": "^0.577.0",
     "next": "^16.4.6",
     "pako": "^3.0.2",
-    "papaparse": "^5.4.1",
+    "papaparse": "^5.7.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-leaflet": "^5.0.0",

@@ -24,6 +24,7 @@ import { export_element_as_png } from '@/lib/유틸리티';
 import { 글로벌_공공_헤더, 워크스페이스_타입, type 헤더_화면_모드 } from '@/components/글로벌_공공_헤더';
 import { PersonaGroupButtons, PersonaSwitcherBar } from '@/components/PersonaSwitcherBar';
 import { 페르소나_찾기, 서브탭_찾기, 메뉴_소속_서브탭, type 페르소나_키, type 페르소나_서브탭 } from '@/lib/페르소나_메뉴_구조';
+import { 대외포털_메뉴 } from '@/components/대외포털_메뉴';
 import { 공공의료_결정지도_홈 } from '@/components/공공의료_결정지도_홈';
 import { 전체_여정_프로그레스_바, 여정_단계_키, 여정_단계_정의 } from '@/components/전체_여정_프로그레스_바';
 import { 대상자별_좌측_사이드바, 신규_메뉴_구조_데이터, 레거시_AS_IS_메뉴_데이터 } from '@/components/대상자별_좌측_사이드바';
@@ -107,6 +108,9 @@ const 정책_whatif_시뮬레이터_화면 = dynamic(() => import('@/components/
   loading: 워크스페이스_로딩,
 });
 const AI_어시스턴트_워크스페이스 = dynamic(() => import('@/components/AI_어시스턴트_워크스페이스').then((m) => m.AI_어시스턴트_워크스페이스), {
+  loading: 워크스페이스_로딩,
+});
+const 대외포털_화면 = dynamic(() => import('@/components/대외포털_화면').then((m) => m.대외포털_화면), {
   loading: 워크스페이스_로딩,
 });
 const 오분류_교정_내역_뷰 = dynamic(() => import('@/components/페르소나_구조_뷰').then((m) => m.오분류_교정_내역_뷰), {
@@ -532,6 +536,13 @@ export default function Home() {
     handle_open_persona_subtab(페르소나_찾기(persona).서브탭[0]);
   };
 
+  // 대외포털은 특정 사용자 그룹에 속하지 않으므로 그룹 선택을 해제하고 연다
+  const handle_open_external_portal = () => {
+    set_화면_모드('프로토타입');
+    set_current_user_role('all');
+    set_current_workspace('external_portal');
+  };
+
   // 전용 화면 종류 (persona_page일 때)
   const persona_page_화면 = useMemo(() => {
     const 대상 = persona_page_id ? 서브탭_찾기(persona_page_id)?.서브탭.대상 : undefined;
@@ -667,7 +678,12 @@ export default function Home() {
         on_open_review_guide_modal={() => set_is_review_guide_open(true)}
         화면_모드={화면_모드}
         on_change_화면_모드={set_화면_모드}
-        가운데_메뉴={<PersonaGroupButtons active_persona={화면_모드 === '프로토타입' ? active_persona : null} on_select_persona={handle_select_persona} />}
+        가운데_메뉴={
+          <div className="flex flex-nowrap items-center gap-1.5">
+            <PersonaGroupButtons active_persona={화면_모드 === '프로토타입' ? active_persona : null} on_select_persona={handle_select_persona} />
+            <대외포털_메뉴 활성={화면_모드 === '프로토타입' && current_workspace === 'external_portal'} on_open_portal={handle_open_external_portal} />
+          </div>
+        }
         우측_알림_위젯={<업무자동화_헤더_알림 />}
       />
 
@@ -827,6 +843,16 @@ export default function Home() {
               kakao_map_key_registered={Boolean(kakao_map_api_key || process.env.NEXT_PUBLIC_KAKAO_MAP_KEY)}
             />
           </div>
+        )}
+
+        {/* 대외포털: 외부 공식 사이트 4곳 연결 */}
+        {current_workspace === 'external_portal' && (
+          <대외포털_화면
+            on_open_persona_subtab={(id) => {
+              const 찾음 = 서브탭_찾기(id);
+              if (찾음) handle_open_persona_subtab(찾음.서브탭);
+            }}
+          />
         )}
 
         {/* 워크스페이스 1: [지역진단] (35:65 진단지도, 7대 Layer, 6단계 취약분석 및 정책 연계) */}

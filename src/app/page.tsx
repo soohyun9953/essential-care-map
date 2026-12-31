@@ -25,6 +25,7 @@ import { 글로벌_공공_헤더, 워크스페이스_타입, type 헤더_화면_
 import { PersonaGroupButtons, PersonaSwitcherBar } from '@/components/PersonaSwitcherBar';
 import { 페르소나_찾기, 서브탭_찾기, 메뉴_소속_서브탭, type 페르소나_키, type 페르소나_서브탭 } from '@/lib/페르소나_메뉴_구조';
 import { 대외포털_메뉴 } from '@/components/대외포털_메뉴';
+import type { 대외포털_사이트_키 } from '@/lib/대외포털_구조';
 import { 공공의료_결정지도_홈 } from '@/components/공공의료_결정지도_홈';
 import { 전체_여정_프로그레스_바, 여정_단계_키, 여정_단계_정의 } from '@/components/전체_여정_프로그레스_바';
 import { 대상자별_좌측_사이드바, 신규_메뉴_구조_데이터, 레거시_AS_IS_메뉴_데이터 } from '@/components/대상자별_좌측_사이드바';
@@ -155,6 +156,8 @@ export default function Home() {
 
   // 5대 Global Workspace 상태 (기본: 'home')
   const [current_workspace, set_current_workspace] = useState<워크스페이스_타입>('home');
+  // 업무담당자 포털에서 화면 안에 표시 중인 외부 사이트 (null이면 사이트 목록)
+  const [대외포털_사이트, set_대외포털_사이트] = useState<대외포털_사이트_키 | null>(null);
 
   // 🌟 3대 사용자 역할 상태 ('all' | 'citizen' | 'hospital' | 'nmc')
   const [current_user_role, set_current_user_role] = useState<사용자_역할_타입>('all');
@@ -536,8 +539,10 @@ export default function Home() {
     handle_open_persona_subtab(페르소나_찾기(persona).서브탭[0]);
   };
 
-  // 대외포털은 특정 사용자 그룹에 속하지 않으므로 그룹 선택을 해제하고 연다
-  const handle_open_external_portal = () => {
+  // 업무담당자 포털은 특정 사용자 그룹에 속하지 않으므로 그룹 선택을 해제하고 연다
+  // 사이트를 지정하면 그 사이트를 화면 안에 표시한 상태로 연다
+  const handle_open_external_portal = (사이트: 대외포털_사이트_키 | null = null) => {
+    set_대외포털_사이트(사이트);
     set_화면_모드('프로토타입');
     set_current_user_role('all');
     set_current_workspace('external_portal');
@@ -681,7 +686,7 @@ export default function Home() {
         가운데_메뉴={
           <div className="flex flex-nowrap items-center gap-1.5">
             <PersonaGroupButtons active_persona={화면_모드 === '프로토타입' ? active_persona : null} on_select_persona={handle_select_persona} />
-            <대외포털_메뉴 활성={화면_모드 === '프로토타입' && current_workspace === 'external_portal'} on_open_portal={handle_open_external_portal} />
+            <대외포털_메뉴 활성={화면_모드 === '프로토타입' && current_workspace === 'external_portal'} on_open_portal={() => handle_open_external_portal()} on_open_site={handle_open_external_portal} />
           </div>
         }
         우측_알림_위젯={<업무자동화_헤더_알림 />}
@@ -845,9 +850,11 @@ export default function Home() {
           </div>
         )}
 
-        {/* 대외포털: 외부 공식 사이트 4곳 연결 */}
+        {/* 업무담당자 포털: 외부 공식 사이트 4곳 연결 */}
         {current_workspace === 'external_portal' && (
           <대외포털_화면
+            열린_사이트_키={대외포털_사이트}
+            on_change_site={handle_open_external_portal}
             on_open_persona_subtab={(id) => {
               const 찾음 = 서브탭_찾기(id);
               if (찾음) handle_open_persona_subtab(찾음.서브탭);

@@ -35,7 +35,7 @@ export type 워크스페이스_타입 =
   | 'hospital_ai_diagnosis' // ⭐ 신규: AI 병원진단·개선
   | 'ai_analysis'           // ④ AI 분석
   | 'national_safety'       // ⑤ 국민안심
-  | 'external_portal'       // 대외포털 (CP모니터링·자원관리·경영모니터링·헬스맵 사이트 연결)
+  | 'external_portal'       // 업무담당자 포털 (CP모니터링·자원관리·경영모니터링·헬스맵 사이트 연결)
   | 'persona_page';         // 사용자 그룹 전용 화면 (대국민 알리미 비교, 준비 중 서브탭 안내)
 
 /** 헤더 우측 화면 전환: 프로토타입 체험 / 오분류 교정 내역 / 메뉴 구조도 */
@@ -273,7 +273,7 @@ export const 글로벌_공공_헤더: React.FC<글로벌_공공_헤더_속성> =
               title="플랫폼 탑재 7대 데이터셋 & 2026 정부 법정 사업가이드 총람 보기"
             >
               <BookOpen className="w-3.5 h-3.5 text-blue-200" />
-              {/* 대외포털 메뉴가 추가되어 1920px에서도 한 줄이 유지되도록 짧은 이름만 사용 (전체 이름은 title) */}
+              {/* 업무담당자 포털 메뉴가 추가되어 1920px에서도 한 줄이 유지되도록 짧은 이름만 사용 (전체 이름은 title) */}
               <span>가이드</span>
             </button>
 
@@ -285,7 +285,7 @@ export const 글로벌_공공_헤더: React.FC<글로벌_공공_헤더_속성> =
               title="고객 검토 안내: 각 시스템 담당자별 집중 확인 메뉴 및 가이드"
             >
               <Compass className="w-3.5 h-3.5 text-blue-100" />
-              <span className="hidden min-[1800px]:inline">담당자별 검토 가이드</span>
+              <span className="hidden min-[1800px]:inline">검토 가이드</span>
               <span className="min-[1800px]:hidden inline">검토</span>
             </button>
 

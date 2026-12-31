@@ -68,7 +68,7 @@ export function 대외포털_화면({
         <div className="max-w-6xl mx-auto px-6 py-10">
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight">{대외포털_이름}</h1>
           <p className="mt-2 text-sm sm:text-base text-teal-50">
-            CP모니터링, 자원관리, 경영모니터링, 헬스맵 사이트로 이동합니다. CP모니터링은 이 화면에서, 나머지는 새 창으로 열립니다.
+            CP모니터링, 경영모니터링, 자원관리, 헬스맵 사이트로 이동합니다. CP모니터링은 이 화면에서, 나머지는 새 창으로 열립니다.
           </p>
         </div>
       </section>
@@ -91,7 +91,7 @@ export function 대외포털_화면({
                 </div>
               </div>
 
-              <p className="mt-4 text-sm text-slate-700 dark:text-slate-300">{s.설명}</p>
+              {s.설명 && <p className="mt-4 text-sm text-slate-700 dark:text-slate-300">{s.설명}</p>}
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                 {s.로그인_전용 ? '해당 사이트의 계정으로 로그인해야 이용할 수 있습니다.' : `주요 메뉴: ${s.메뉴.map((m) => m.이름).join(', ')}`}
               </p>

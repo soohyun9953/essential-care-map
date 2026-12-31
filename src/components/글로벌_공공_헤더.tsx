@@ -35,7 +35,7 @@ export type 워크스페이스_타입 =
   | 'hospital_ai_diagnosis' // ⭐ 신규: AI 병원진단·개선
   | 'ai_analysis'           // ④ AI 분석
   | 'national_safety'       // ⑤ 국민안심
-  | 'external_portal'       // 업무담당자 포털 (CP모니터링·자원관리·경영모니터링·헬스맵 사이트 연결)
+  | 'external_portal'       // 업무담당자 포털 (CP모니터링·경영모니터링·자원관리·헬스맵 사이트 연결)
   | 'persona_page';         // 사용자 그룹 전용 화면 (대국민 알리미 비교, 준비 중 서브탭 안내)
 
 /** 헤더 우측 화면 전환: 프로토타입 체험 / 오분류 교정 내역 / 메뉴 구조도 */

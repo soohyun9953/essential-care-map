@@ -99,7 +99,7 @@ export function 대외포털_메뉴({
                 >
                   {s.이름}
                 </대외포털_링크>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{s.설명}</p>
+                {s.설명 && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{s.설명}</p>}
                 <ul className="mt-3 space-y-2 text-[13px] text-slate-700 dark:text-slate-300">
                   {s.메뉴.map((m) => (
                     <li key={m.이름}>
